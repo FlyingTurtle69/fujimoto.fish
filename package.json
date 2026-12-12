@@ -22,10 +22,11 @@
     "tailwindcss": "^4.3.1",
     "typescript": "^6.0.3"
   },
+  "overrides": {
+    "@astrojs/astro2tsx": "0.1.5"
+  },
   "devDependencies": {
     "daisyui": "^5.5.23",
-    "node-addon-api": "^8.9.0",
-    "node-gyp": "^13.0.0",
     "prettier": "^3.8.4",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.0",

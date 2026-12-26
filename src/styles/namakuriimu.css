@@ -1,189 +1,47 @@
-@layer theme, base, components, utilities;
+@reference "./global.css";
 
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-
-@plugin "daisyui" {
-  root: ".tailwind-header";
-  themes: sunset --default;
+@plugin "daisyui/theme" {
+  name: "namakuriimu";
+  color-scheme: "light";
+  --color-base-100: #eee;
+  --color-base-200: white;
+  --color-base-content: black;
 }
 
-@layer base {
-  .tailwind-header {
-    background: var(--color-base-100);
-    color: var(--color-base-content);
-    font-family: var(--font-sans);
-    line-height: 1.5;
-  }
-
-  .tailwind-header,
-  .tailwind-header *,
-  .tailwind-header::before,
-  .tailwind-header::after,
-  .tailwind-header *::before,
-  .tailwind-header *::after {
-    box-sizing: border-box;
-    border: 0 solid;
-  }
-
-  .tailwind-header * {
-    margin: 0;
-    padding: 0;
-  }
-
-  .tailwind-header a {
-    color: inherit;
-    text-decoration: inherit;
-  }
-
-  .tailwind-header menu,
-  .tailwind-header ol,
-  .tailwind-header ul {
-    list-style: none;
-  }
-
-  .tailwind-header button,
-  .tailwind-header input,
-  .tailwind-header optgroup,
-  .tailwind-header select,
-  .tailwind-header textarea {
-    font: inherit;
-    letter-spacing: inherit;
-    color: inherit;
-    background: transparent;
-  }
-
-  .tailwind-header button,
-  .tailwind-header input:where([type="button"], [type="reset"], [type="submit"]) {
-    appearance: button;
-  }
-
-  .tailwind-header svg {
-    display: block;
-    vertical-align: middle;
-  }
+[data-theme="namakuriimu"] * {
+  box-sizing: revert;
 }
 
-body {
-  margin: 0;
-  background-color: #fff;
+[data-theme="namakuriimu"] a {
+  text-decoration: underline;
 }
 
-.namakuriimu-page {
-  margin-top: 10px;
-  font-size: 16px;
-  text-align: center;
-}
-
-.namakuriimu-page #main h1 {
-  font-size: 24px;
-  line-height: 30px;
-  margin: 0;
-  padding: 3px;
-  border-top: 2px solid #22395e;
-  border-bottom: 2px solid #22395e;
-}
-
-.namakuriimu-page a,
-.namakuriimu-page a.black:visited {
-  color: #000000;
-}
-
-.namakuriimu-page a:visited {
+[data-theme="namakuriimu"] a:visited {
   color: #595e3c;
 }
 
-.namakuriimu-page a:hover {
-  color: #404040;
+[data-theme="namakuriimu"] {
+  font-family: initial;
+  line-height: 1.2;
 }
 
-.namakuriimu-page a:active {
-  color: #ff0000;
+[data-theme="namakuriimu"] td {
+  padding: 1px;
 }
 
-.namakuriimu-page #main {
-  background-color: #eee;
-  text-align: left;
-  border: 2px solid #22395e;
+[data-theme="namakuriimu"] input {
+  all: revert;
+}
+
+[data-theme="namakuriimu"] table {
+  line-height: normal;
+}
+
+.box {
+  @apply bg-base-100 border-2 border-[#22395e];
   max-width: 644px;
-  line-height: 120%;
-  margin: 0 auto 0 auto;
-  padding: 4px;
 }
 
-.namakuriimu-page #comment {
-  background-color: #eee;
-  text-align: left;
-  border: 2px solid #22395e;
-  max-width: 644px;
-  margin: 20px auto 0 auto;
-  padding: 4px;
-}
-
-.namakuriimu-page .center {
-  text-align: center;
-}
-
-.namakuriimu-page td {
-  margin: 0;
-}
-
-.namakuriimu-page .post {
-  color: #f00;
-  font-size: 18px;
-  text-decoration: none;
-}
-
-.namakuriimu-page #bgi {
-  margin: 0;
-  padding: 0;
-  max-width: 640px;
-  text-align: center;
-  border-bottom: 2px solid #22395e;
-  overflow: hidden;
-}
-
-.namakuriimu-page .cover {
-  max-width: 640px;
-  max-height: 800px;
-}
-
-.namakuriimu-page img {
-  max-width: 100%;
-  height: auto;
-  vertical-align: bottom;
-}
-
-#neetsha-logo {
-  max-width: unset;
-}
-
-@media (max-width: 680px) {
-  .namakuriimu-page input[type="text"][name="comment"] {
-    box-sizing: border-box;
-    width: min(50ch, max(8rem, calc(100vw - 180px)));
-    max-width: 100%;
-  }
-}
-
-.namakuriimu-page #manga {
-  background-color: #eee;
-  padding: 5px 24px 5px 24px;
-  text-align: left;
-  font-size: 88%;
-  border: 2px solid;
-  line-height: 150%;
-  max-width: 644px;
+[data-theme="namakuriimu"] #manga {
   font-family: "ＭＳ ゴシック", "Osaka-等幅", monospace;
-}
-.namakuriimu-page #manga h1 {
-  text-align: center;
-  color: #888;
-  font-size: 180%;
-  line-height: 150%;
-  font-weight: bold;
-  border-width: 2px 0 2px 0;
-  border-style: solid;
-  border-color: #888;
-  background-color: #fff;
 }

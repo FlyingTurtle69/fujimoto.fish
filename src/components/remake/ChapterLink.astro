@@ -1,0 +1,19 @@
+---
+import { displayWord, type Locale, type Word } from "../../locale";
+
+interface Props {
+  link?: string;
+  word: Word;
+}
+
+const { link, word } = Astro.props;
+const locale = Astro.params.locale as Locale;
+---
+
+{
+  link && (
+    <a class="text-black!" href={link}>
+      {` ${displayWord(word, locale)} `}
+    </a>
+  )
+}

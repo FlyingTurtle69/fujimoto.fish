@@ -1,34 +1,11 @@
 ---
-import "@/styles/global.css";
-import ExternalLink from "@/components/ExternalLink.astro";
-import Counter from "@/components/Counter.astro";
-import Header from "@/components/Header.astro";
+import BaseLayout from "./BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
-    <title>fujimoto.fish</title>
-  </head>
-  <body class="flex h-screen flex-col">
-    <Header />
-    <div class="bg-base-200 flex flex-1 justify-center sm:py-2">
-      <main class="my-4 max-w-4xl space-y-4 p-2">
-        <slot />
-      </main>
-    </div>
-    <footer class="flex items-center p-4 text-sm shadow-sm">
-      <div class="flex-1">
-        Contribute on <ExternalLink
-          href="https://github.com/FlyingTurtle69/fujimoto.fish"
-          colourClass="link-secondary">GitHub</ExternalLink
-        >
-      </div>
-      <Counter />
-    </footer>
-  </body>
-</html>
+<BaseLayout title="fujimoto.fish">
+  <div class="bg-base-200 flex flex-1 justify-center sm:py-2">
+    <main class="my-4 max-w-4xl min-w-0 space-y-4 p-2">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

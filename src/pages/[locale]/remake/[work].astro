@@ -33,8 +33,8 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
 ---
 
 <NamakuriimuLayout title={title}>
-  <div id="main">
-    <table>
+  <div class="box mx-auto p-1">
+    <table class="border-separate">
       <tbody>
         <tr>
           <td rowspan="2">
@@ -43,20 +43,18 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
             </a>
           </td>
           <td>
-            {/* not using set:html breaks markup for some reason */}
-            <a
-              href="http://neetsha.com/inside/main.php?magazine=1"
-              set:html={displayWord(work.magazine, locale)}
-            />
+            <a href="http://neetsha.com/inside/main.php?magazine=1"
+              >{displayWord(work.magazine, locale)}</a
+            >
           </td>
         </tr>
       </tbody>
     </table>
-    <h1>{title}</h1>
+    <h1 class="border-y-2 border-y-[#22395e] p-0.75 text-[24px] leading-7.5 font-bold">{title}</h1>
     {
       work.hasCover && cover && (
-        <div id="bgi">
-          <Image src={cover} alt="" />
+        <div class="border-b-2 border-y-[#22395e] text-center">
+          <Image src={cover} alt="" class="inline" />
         </div>
       )
     }
@@ -72,7 +70,7 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
     {work.extraSpace && <br />}
   </div>
 
-  <div id="comment">
+  <div class="box mx-auto mt-5 p-1">
     <table>
       <tbody>
         {
@@ -94,7 +92,7 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
                         <tr>
                           <td>
                             <a href="http://neetsha.com/inside/comment.php?id=9080">
-                              <span class="post">〒</span>
+                              <span class="text-[18px] text-red-500">〒</span>
                             </a>
                           </td>
                           <td>
@@ -103,7 +101,7 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
                               name="comment"
                               value=""
                               maxlength="256"
-                              style="width:360px;"
+                              class="w-[min(50ch,max(4rem,calc(100vw-280px)))]!"
                             />
                           </td>
                           {/* Prettier would format it so it added an extra space if I didn't use the set:html */}
@@ -135,8 +133,17 @@ const authorsComFull = authorsComment + separator + displayWord(work.comment, lo
                     accept-charset="euc-jp,us-ascii"
                     style="margin-block-end: 1em;"
                   >
-                    <a href="http://neetsha.com/inside/comment.php?id=9080">〒</a>
-                    <input type="text" size="50" maxlength="256" name="comment" />
+                    <a href="http://neetsha.com/inside/comment.php?id=9080" class="mr-1">
+                      〒
+                    </a>
+                    <input
+                      type="text"
+                      size="50"
+                      maxlength="256"
+                      name="comment"
+                      class="w-[min(50ch,max(6rem,100vw-180px))]!"
+                    />
+                    <br />
                     <input type="submit" name="submit" value="コメント送信" />
                   </form>
                 </td>

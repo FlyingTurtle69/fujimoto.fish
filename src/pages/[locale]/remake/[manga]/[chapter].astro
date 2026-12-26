@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import { getPage } from "@/utils/image";
 import { COLLECTIONS } from "@/content/collections";
 import { REMAKE_ROUTES } from "@/content/remake";
+import ChapterLink from "@/components/remake/ChapterLink.astro";
 
 export function getStaticPaths() {
   const mangaIds = objectKeys(MANGA).filter((id) => MANGA[id].chapters?.[0].pages);
@@ -37,8 +38,6 @@ const topText = displayWord(
   locale,
 );
 
-const previousPage = displayWord({ jp: "前のページ", en: "Previous Page" }, locale);
-const nextPageText = displayWord({ jp: "次のページ", en: "Next Page" }, locale);
 let previousLink = undefined;
 if (chap > 1 && nextPage) {
   previousLink = `/${locale}/remake/${manga}/${chap - 1}`;
@@ -50,27 +49,19 @@ if (chap < m.chapters!.length && nextPage) {
 ---
 
 <NamakuriimuLayout title={title}>
-  <div class="center">
-    <a class="black" href={parentLink}>{topText}</a>
+  <div class="text-center">
+    <a class="text-black!" href={parentLink}>{topText}</a>
     <br />
-    {
-      previousLink && (
-        <a class="black" href={previousLink}>
-          {previousPage}
-        </a>
-      )
-    }
-    {
-      nextLink && (
-        <a class="black" href={nextLink}>
-          {nextPageText}
-        </a>
-      )
-    }
+    <ChapterLink link={previousLink} word={{ jp: "前のページ", en: "Previous Page" }} />
+    <ChapterLink link={nextLink} word={{ jp: "次のページ", en: "Next Page" }} />
   </div>
   <center>
-    <div id="manga">
-      <h1>{title}</h1>
+    <div class="box px-6 py-1.25 text-[88%] leading-[150%]" id="manga">
+      <h1
+        class="m-[revert] border-y-2 border-[#888] bg-white text-[1.8em] leading-[150%] font-bold text-[#888]"
+      >
+        {title}
+      </h1>
       {
         [...Array(pages).keys()].map((i) => (
           <>
@@ -106,22 +97,10 @@ if (chap < m.chapters!.length && nextPage) {
       }
     </div>
     <div class="center">
-      {
-        previousLink && (
-          <a class="black" href={previousLink}>
-            {previousPage}
-          </a>
-        )
-      }
-      {
-        nextLink && (
-          <a class="black" href={nextLink}>
-            {nextPageText}
-          </a>
-        )
-      }
-      <br />
-      <a class="black" href={parentLink}>{topText}</a>
+      <ChapterLink link={previousLink} word={{ jp: "前のページ", en: "Previous Page" }} />
+      <ChapterLink link={nextLink} word={{ jp: "次のページ", en: "Next Page" }} />
+      {(previousLink || nextLink) && <br />}
+      <a class="text-black!" href={parentLink}>{topText}</a>
     </div>
   </center>
 </NamakuriimuLayout>
